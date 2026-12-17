@@ -87,3 +87,43 @@ export async function runIdeaAction(id: number, action: IdeaAction): Promise<voi
   }
   await http.post('/ideas/' + id + '/' + action + '/')
 }
+
+export async function suggestIdea(projectId: number, text: string): Promise<VideoIdea> {
+  if (USE_MOCK) {
+    await withDelay(null, 900)
+    const now = new Date().toISOString()
+    const idea: VideoIdea = {
+      id: Math.max(0, ...mockState.map((i) => i.id)) + 1,
+      project: projectId,
+      title: text.slice(0, 100),
+      angle: 'A short, practical take on your idea.',
+      reason: 'Mock mode: the real AI tightens the wording.',
+      status: 'suggested',
+      video: null,
+      signal_count: 0,
+      model_name: 'mock',
+      preview: null,
+      created_at: now,
+      updated_at: now,
+    }
+    mockState.push(idea)
+    return idea
+  }
+  const { data } = await http.post<VideoIdea>('/suggest-idea/', { project: projectId, text })
+  return data
+}
+
+export async function updateIdea(id: number, changes: { title: string; angle: string }): Promise<VideoIdea> {
+  if (USE_MOCK) {
+    await withDelay(null, 400)
+    const idea = mockState.find((i) => i.id === id)
+    if (!idea) throw new Error('Idea not found')
+    if (idea.status !== 'suggested') throw new Error('Only suggested ideas can be changed')
+    idea.title = changes.title
+    idea.angle = changes.angle
+    idea.preview = null
+    return idea
+  }
+  const { data } = await http.patch<VideoIdea>('/ideas/' + id + '/', changes)
+  return data
+}

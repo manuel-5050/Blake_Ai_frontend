@@ -4,6 +4,8 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
+import { ChannelBrief } from '@/components/shared/channel-brief'
+import { AiBrief } from '@/components/shared/ai-brief'
 import { useAddChannel, useChannels, useDeleteChannel, useScanChannel, useScannedVideos } from '@/hooks/channels'
 import { useProjects } from '@/hooks/queries'
 import { formatDateTime } from '@/lib/format'
@@ -29,6 +31,8 @@ export function ChannelsPage() {
   const [confirmId, setConfirmId] = useState<number | null>(null)
 
   const videos = useScannedVideos(projectId, selected, outliersOnly)
+  const allVideos = useScannedVideos(projectId, selected, false)
+  const selectedChannel = channels.data?.find((c) => c.id === selected)
 
   function submit(e: React.FormEvent) {
     e.preventDefault()
@@ -163,6 +167,9 @@ export function ChannelsPage() {
           </ul>
         )}
       </section>
+
+      {selectedChannel && allVideos.data && <ChannelBrief channel={selectedChannel} videos={allVideos.data} />}
+      {selectedChannel && <AiBrief key={selectedChannel.id} channel={selectedChannel} />}
 
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">

@@ -6,6 +6,7 @@ import { PageHeader } from '@/components/shared/page-header'
 import { EmptyState } from '@/components/shared/empty-state'
 import { ListSkeleton } from '@/components/shared/list-skeleton'
 import { IdeaCard } from '@/components/shared/idea-card'
+import { SuggestIdea } from '@/components/shared/suggest-idea'
 import { useIdeas, useProjects } from '@/hooks/queries'
 import { useGenerateIdeas } from '@/hooks/idea-mutations'
 import type { IdeaStatus } from '@/types/api'
@@ -43,6 +44,7 @@ export function IdeasPage() {
         }
       />
 
+      {project && <SuggestIdea projectId={project.id} />}
       <div className="flex gap-1">
         {FILTERS.map((f) => (
           <Button
