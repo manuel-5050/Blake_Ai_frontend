@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom'
 import { Bot, Film, Lightbulb, Settings, Tv, Images, Send, LayoutDashboard, SlidersHorizontal } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { ProjectSwitcher } from '@/components/layout/project-switcher'
 
 const NAV = [
   { to: '/overview', label: 'Overview', icon: LayoutDashboard },
@@ -9,7 +10,7 @@ const NAV = [
   { to: '/channels', label: 'Channels', icon: Tv },
   { to: '/media', label: 'Library', icon: Images },
   { to: '/telegram', label: 'Telegram', icon: Send },
-  { to: '/project', label: 'Project', icon: SlidersHorizontal },
+  { to: '/project', label: 'Projects', icon: SlidersHorizontal },
   { to: '/settings', label: 'Settings', icon: Settings },
 ]
 
@@ -21,6 +22,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
         <Bot className="size-5 text-primary" />
         Blake AI
       </div>
+      <ProjectSwitcher onNavigate={onNavigate} />
       <nav className="flex flex-col gap-1 p-2">
         {NAV.map(({ to, label, icon: Icon }) => (
           <NavLink

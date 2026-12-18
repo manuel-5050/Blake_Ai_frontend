@@ -3,6 +3,7 @@ import { fetchVideo, fetchVideos } from '../api/videos'
 import { fetchIdeas } from '../api/ideas'
 import { fetchProjects } from '../api/projects'
 import { fetchSettings } from '../api/settings'
+import { useActiveProject } from './active-project'
 import type { Video } from '../types/api'
 
 const POLL_MS = 3000
@@ -12,10 +13,14 @@ function isBusy(video: Video): boolean {
   return video.status === 'queued' || video.status === 'running'
 }
 
+// The list keys start with 'videos' / 'ideas', so refreshing ['videos'] or ['ideas'] still reaches them.
 export function useVideos() {
+  const projects = useProjects()
+  const projectId = useActiveProject(projects.data)?.id
   return useQuery({
-    queryKey: ['videos'],
-    queryFn: fetchVideos,
+    queryKey: ['videos', 'list', projectId],
+    queryFn: () => fetchVideos(projectId as number),
+    enabled: projectId != null,
     refetchInterval: (query) => (query.state.data?.some(isBusy) ? POLL_MS : false),
   })
 }
@@ -29,7 +34,13 @@ export function useVideo(id: number) {
 }
 
 export function useIdeas() {
-  return useQuery({ queryKey: ['ideas'], queryFn: fetchIdeas })
+  const projects = useProjects()
+  const projectId = useActiveProject(projects.data)?.id
+  return useQuery({
+    queryKey: ['ideas', projectId],
+    queryFn: () => fetchIdeas(projectId as number),
+    enabled: projectId != null,
+  })
 }
 
 export function useProjects() {

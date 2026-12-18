@@ -1,3 +1,4 @@
+import { useActiveProject } from '@/hooks/active-project'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Lightbulb, Sparkles } from 'lucide-react'
@@ -23,7 +24,7 @@ export function IdeasPage() {
   const generate = useGenerateIdeas()
   const [filter, setFilter] = useState<IdeaStatus>('suggested')
 
-  const project = projects?.[0]
+  const project = useActiveProject(projects)
   const shown = ideas?.filter((i) => i.status === filter) ?? []
   const count = (status: IdeaStatus) => ideas?.filter((i) => i.status === status).length ?? 0
 

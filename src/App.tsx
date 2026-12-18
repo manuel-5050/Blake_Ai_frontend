@@ -11,6 +11,8 @@ import { ChannelsPage } from '@/pages/channels-page'
 import { MediaPage } from '@/pages/media-page'
 import { TelegramPage } from '@/pages/telegram-page'
 import { ProjectPage } from '@/pages/project-page'
+import { ProjectsListPage } from '@/pages/projects-list-page'
+import { NewProjectPage } from '@/pages/new-project-page'
 import { SettingsPage } from '@/pages/settings-page'
 import { NotFoundPage } from '@/pages/not-found-page'
 
@@ -29,7 +31,9 @@ function App() {
           <Route path="channels" element={<ChannelsPage />} />
           <Route path="media" element={<MediaPage />} />
           <Route path="telegram" element={<TelegramPage />} />
-          <Route path="project" element={<ProjectPage />} />
+          <Route path="project" element={<ProjectsListPage />} />
+          <Route path="project/settings" element={<ProjectPage />} />
+          <Route path="project/new" element={<NewProjectPage />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>

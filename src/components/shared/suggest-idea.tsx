@@ -1,20 +1,21 @@
-import { useState, type FormEvent } from 'react'
+import { type FormEvent } from 'react'
 import { Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { useDraft } from '@/hooks/draft'
 import { useSuggestIdea } from '@/hooks/idea-own'
 
 const MAX_CHARACTERS = 500
 
 export function SuggestIdea({ projectId }: { projectId: number }) {
   const suggest = useSuggestIdea()
-  const [text, setText] = useState('')
+  const [text, setText, clearText] = useDraft('draft:suggest-idea')
   const trimmed = text.trim()
   const tooLong = text.length > MAX_CHARACTERS
 
   function submit(e: FormEvent) {
     e.preventDefault()
     if (!trimmed || tooLong) return
-    suggest.mutate({ projectId, text: trimmed }, { onSuccess: () => setText('') })
+    suggest.mutate({ projectId, text: trimmed }, { onSuccess: clearText })
   }
 
   return (

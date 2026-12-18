@@ -1,3 +1,4 @@
+import { useActiveProject } from '@/hooks/active-project'
 import { useState } from 'react'
 import { ExternalLink } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
@@ -16,7 +17,7 @@ function count(n: number): string {
 
 export function ChannelsPage() {
   const projects = useProjects()
-  const project = projects.data?.[0]
+  const project = useActiveProject(projects.data)
   const projectId = project?.id
 
   const channels = useChannels(projectId)

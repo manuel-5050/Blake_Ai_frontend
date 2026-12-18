@@ -39,9 +39,9 @@ function mockPreview(title: string): IdeaPreview {
   }
 }
 
-export async function fetchIdeas(): Promise<VideoIdea[]> {
+export async function fetchIdeas(projectId: number): Promise<VideoIdea[]> {
   if (USE_MOCK) return withDelay(mockState)
-  const { data } = await http.get<VideoIdea[]>('/ideas/')
+  const { data } = await http.get<VideoIdea[]>('/ideas/', { params: { project: projectId } })
   return data
 }
 

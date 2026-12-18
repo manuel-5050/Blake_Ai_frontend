@@ -1,3 +1,4 @@
+import { useActiveProject } from '@/hooks/active-project'
 import { useRef, useState } from 'react'
 import { Film, Image as ImageIcon, Upload } from 'lucide-react'
 import { isConflict } from '@/api/media'
@@ -40,7 +41,7 @@ function AssetPreview({ asset }: { asset: MediaAsset }) {
 
 export function MediaPage() {
   const projects = useProjects()
-  const projectId = projects.data?.[0]?.id
+  const projectId = useActiveProject(projects.data)?.id
   const assets = useAssets(projectId)
   const upload = useUploadAsset()
   const remove = useDeleteAsset()

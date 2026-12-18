@@ -1,3 +1,4 @@
+import { useActiveProject } from '@/hooks/active-project'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { Link, useNavigate } from 'react-router-dom'
@@ -29,7 +30,7 @@ const VOICE: Record<string, string> = {
 export function NewVideoPage() {
   const navigate = useNavigate()
   const projects = useProjects()
-  const project = projects.data?.[0]
+  const project = useActiveProject(projects.data)
   const create = useCreateVideo()
 
   const {

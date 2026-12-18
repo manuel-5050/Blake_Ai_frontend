@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+import { useActiveProject } from '@/hooks/active-project'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
@@ -109,7 +111,7 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
 
 export function ProjectPage() {
   const projects = useProjects()
-  const project = projects.data?.[0]
+  const project = useActiveProject(projects.data)
   const save = useUpdateProject()
 
   const {
@@ -148,7 +150,8 @@ export function ProjectPage() {
   return (
     <div className="max-w-2xl space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Project</h1>
+        <Link to="/project" className="text-xs text-primary underline-offset-4 hover:underline">All projects</Link>
+        <h1 className="text-2xl font-semibold tracking-tight">Settings for {project.name}</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           How your videos are made. Changes apply to videos started after you save.
         </p>

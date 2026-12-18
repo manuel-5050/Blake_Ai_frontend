@@ -1,3 +1,4 @@
+import { useActiveProject } from '@/hooks/active-project'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Badge } from '@/components/ui/badge'
@@ -284,7 +285,7 @@ function PostCard({ post }: { post: TelegramPost }) {
 
 export function TelegramPage() {
   const projects = useProjects()
-  const projectId = projects.data?.[0]?.id
+  const projectId = useActiveProject(projects.data)?.id
   const posts = usePosts(projectId)
   const subscribers = useSubscriberCount()
   const [filter, setFilter] = useState<'all' | TelegramPostStatus>('all')

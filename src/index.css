@@ -140,3 +140,114 @@ body {
 .dark {
   --viz-1: #338ced;
 }
+
+/* ===== Glass theme (start) =====
+   Change the colors here. Delete everything down to the "end" marker to go back to the plain theme. */
+:root {
+  /* gradient colors: blush -> rose -> lavender, with two soft glows */
+  --page: oklch(0.96 0.02 340);
+  --grad-1: oklch(0.97 0.03 20);
+  --grad-2: oklch(0.95 0.04 340);
+  --grad-3: oklch(0.93 0.05 290);
+  --glow-a: oklch(0.9 0.08 20 / 55%);
+  --glow-b: oklch(0.88 0.08 290 / 55%);
+  --app-gradient:
+    radial-gradient(60rem 40rem at 0% 0%, var(--glow-a), transparent 70%),
+    radial-gradient(50rem 40rem at 100% 100%, var(--glow-b), transparent 70%),
+    linear-gradient(135deg, var(--grad-1), var(--grad-2) 50%, var(--grad-3));
+
+  /* glass surfaces */
+  --glass-blur: 18px;
+  --glass-shadow: 0 8px 32px oklch(0.3 0.08 20 / 10%);
+  --glass-highlight: inset 0 1px 0 oklch(1 0 0 / 60%);
+  --background: oklch(1 0 0 / 55%);
+  --card: oklch(1 0 0 / 55%);
+  --popover: oklch(1 0 0 / 88%);
+  --secondary: oklch(0.4 0.03 20 / 8%);
+  --muted: oklch(0.4 0.03 20 / 8%);
+  --accent: oklch(0.4 0.03 20 / 12%);
+  --muted-foreground: oklch(0.46 0.02 20);
+  --border: oklch(0.3 0.03 20 / 14%);
+  --input: oklch(0.3 0.03 20 / 18%);
+  --sidebar: oklch(1 0 0 / 45%);
+  --sidebar-accent: oklch(0.577 0.245 27 / 10%);
+  --sidebar-border: oklch(0.3 0.03 20 / 14%);
+}
+
+.dark {
+  --page: oklch(0.12 0.03 340);
+  --grad-1: oklch(0.13 0.03 20);
+  --grad-2: oklch(0.12 0.04 340);
+  --grad-3: oklch(0.13 0.05 280);
+  --glow-a: oklch(0.36 0.15 25 / 45%);
+  --glow-b: oklch(0.32 0.13 280 / 45%);
+
+  --glass-shadow: 0 8px 32px oklch(0 0 0 / 35%);
+  --glass-highlight: inset 0 1px 0 oklch(1 0 0 / 10%);
+  --background: oklch(0.16 0.02 300 / 55%);
+  --card: oklch(0.2 0.02 300 / 45%);
+  --popover: oklch(0.17 0.02 300 / 90%);
+  --secondary: oklch(1 0 0 / 8%);
+  --muted: oklch(1 0 0 / 7%);
+  --accent: oklch(1 0 0 / 11%);
+  --muted-foreground: oklch(0.75 0.01 300);
+  --border: oklch(1 0 0 / 14%);
+  --input: oklch(1 0 0 / 16%);
+  --sidebar: oklch(0.12 0.02 300 / 55%);
+  --sidebar-accent: oklch(0.577 0.245 27 / 18%);
+  --sidebar-border: oklch(1 0 0 / 12%);
+}
+
+@layer base {
+  body {
+    background-color: var(--page);
+  }
+  /* The gradient lives on a fixed layer behind everything, so it stays put while the page scrolls. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--app-gradient);
+  }
+}
+
+@layer components {
+  .bg-card,
+  .bg-sidebar,
+  .bg-popover {
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+    backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+  }
+  .bg-card {
+    box-shadow: var(--glass-shadow), var(--glass-highlight);
+  }
+}
+
+/* Plain solid panels when the browser cannot blur, or the person asked for less transparency. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --card: oklch(1 0 0 / 92%);
+    --sidebar: oklch(1 0 0 / 92%);
+    --popover: oklch(1 0 0);
+  }
+  .dark {
+    --card: oklch(0.2 0.02 300 / 94%);
+    --sidebar: oklch(0.12 0.02 300 / 94%);
+    --popover: oklch(0.17 0.02 300);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-blur: 0px;
+    --card: oklch(1 0 0 / 92%);
+    --sidebar: oklch(1 0 0 / 92%);
+    --popover: oklch(1 0 0);
+  }
+  .dark {
+    --card: oklch(0.2 0.02 300 / 94%);
+    --sidebar: oklch(0.12 0.02 300 / 94%);
+    --popover: oklch(0.17 0.02 300);
+  }
+}
+/* ===== Glass theme (end) ===== */

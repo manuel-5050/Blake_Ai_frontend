@@ -1,3 +1,4 @@
+import { useActiveProject } from '@/hooks/active-project'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Film, Image as ImageIcon } from 'lucide-react'
@@ -20,7 +21,7 @@ export function OwnFilePicker({ sceneId }: { sceneId: number }) {
   const [open, setOpen] = useState(false)
   const [startText, setStartText] = useState('0')
   const projects = useProjects()
-  const assets = useAssets(projects.data?.[0]?.id)
+  const assets = useAssets(useActiveProject(projects.data)?.id)
   const assign = useAssignAsset()
   const trim = startText.trim() === '' ? 0 : Number(startText)
 

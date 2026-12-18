@@ -15,9 +15,9 @@ export interface ActionPayload {
 // In mock mode the videos live in memory, so actions change what the screens show until the page is reloaded.
 const mockState: Video[] = structuredClone(mockVideos)
 
-export async function fetchVideos(): Promise<Video[]> {
+export async function fetchVideos(projectId: number): Promise<Video[]> {
   if (USE_MOCK) return withDelay(mockState)
-  const { data } = await http.get<Video[]>('/videos/')
+  const { data } = await http.get<Video[]>('/videos/', { params: { project: projectId } })
   return data
 }
 
